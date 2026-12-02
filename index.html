@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MoMaScale unifies next-scale and masked autoregression for text-to-motion generation, combining coarse-to-fine structure with iterative motion refinement.">
-  <meta name="theme-color" content="#f7f9ff">
+  <meta name="theme-color" content="#090B10">
   <meta property="og:title" content="MoMaScale — Text-to-Motion Generation">
   <meta property="og:description" content="Unifying Next-Scale and Masked Autoregression for Text-to-Motion Generation">
   <meta property="og:type" content="website">
@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="256x256">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
@@ -19,15 +20,38 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
+    <a class="wordmark" href="#main" aria-label="MoMaScale home">MoMaScale<span> / </span></a>
     <nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a><a href="#comparison">Comparisons</a></nav>
-    <a class="header-link" href="#citation">Cite this work <span aria-hidden="true">↗</span></a>
+    <a class="header-link" href="#citation">AAAI 2027 <span class="nav-rule" aria-hidden="true"></span> Cite</a>
   </header>
   <main id="main">
-    <section class="hero container" aria-labelledby="paper-title">
+    <section class="cinema-hero" aria-labelledby="hero-name">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="container hero-intro">
+        <div class="hero-topline"><span class="eyebrow">TEXT-TO-MOTION GENERATION</span><a class="venue-badge" href="#paper">Accepted to <strong>AAAI 2027</strong></a></div>
+        <h2 id="hero-name" class="hero-name">MoMaScale<span>.</span></h2>
+        <div class="hero-description"><p>Structure in every scale.<br><span>Life in every motion.</span></p><div><p>A unified perspective on next-scale<br>and masked autoregressive generation.</p><a class="text-link" href="#gallery">Explore the motions <span class="link-mark" aria-hidden="true">+</span></a></div></div>
+      </div>
+      <div class="motion-stage" role="img" aria-label="Five successive poses extracted from a generated kicking motion, presented with increasing clarity to evoke coarse-to-fine refinement.">
+        <div class="stage-orbit orbit-back" aria-hidden="true"></div><div class="stage-orbit orbit-front" aria-hidden="true"></div>
+        <svg class="motion-trajectory" viewBox="0 0 1200 350" preserveAspectRatio="none" aria-hidden="true"><path d="M60 245 C250 270 340 70 575 150 S930 310 1150 90"/><path d="M65 255 C280 290 380 100 580 175 S930 320 1150 120"/></svg>
+        <div class="pose-sequence" aria-hidden="true">
+          <img class="pose pose-1" src="assets/motion-phase-1.png" alt="" width="640" height="480" fetchpriority="high">
+          <img class="pose pose-2" src="assets/motion-phase-2.png" alt="" width="640" height="480">
+          <img class="pose pose-3" src="assets/motion-phase-3.png" alt="" width="640" height="480">
+          <img class="pose pose-4" src="assets/motion-phase-4.png" alt="" width="640" height="480">
+          <img class="pose pose-5" src="assets/motion-phase-5.png" alt="" width="640" height="480">
+        </div>
+        <div class="stage-caption container"><span>GENERATED MOTION <span class="caption-separator">/</span> HumanML3D</span></div>
+      </div>
+      <div class="scale-rail container"><div><span class="rail-label">CROSS-SCALE STRUCTURE</span><span class="rail-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="rail-label">INTRA-SCALE DETAIL</span></div><p>Coarse to fine. Unified.</p></div>
+    </section>
+    <section id="paper" class="paper-info container section" aria-labelledby="paper-title">
+      <p class="eyebrow">THE RESEARCH / AAAI 2027</p>
       <h1 id="paper-title">Unifying Next-Scale and Masked Autoregression<br class="desktop-break"> for Text-to-Motion Generation</h1>
       <p id="publication-venue" class="publication-venue" aria-label="Publication venue">Accepted to AAAI 2027</p>
       <div class="authors" aria-label="Authors">
-        <span>Liping Zhu<sup>1</sup></span><span>Yichen Ge<sup>1,*,†</sup></span><span>Chengyang Li<sup>1,*,†</sup></span><span>Jian Gao<sup>1</sup></span><span>Hao Li<sup>2</sup></span><span>Xu Liu<sup>1</sup></span><span>Boqiang Liang<sup>1</sup></span><span>Xiaojie Lin<sup>1</sup></span><span>Heng Zhou<sup>3</sup></span>
+        <span><a href="https://www.cup.edu.cn/cupai/szdw/jsml/08ceb4581fbf4ae39e34cbc88ab1e183.htm" target="_blank" rel="noopener noreferrer">Liping Zhu</a><sup>1</sup></span><span><a href="https://yichen-ge.github.io/" target="_blank" rel="noopener noreferrer">Yichen Ge</a><sup>1,*,†</sup></span><span><a href="https://www.cup.edu.cn/cupai/szdw/jsml/1f31d6059517408aad81992a92a03279.htm" target="_blank" rel="noopener noreferrer">Chengyang Li</a><sup>1,*,†</sup></span><span>Jian Gao<sup>1</sup></span><span>Hao Li<sup>2</sup></span><span>Xu Liu<sup>1</sup></span><span>Boqiang Liang<sup>1</sup></span><span>Xiaojie Lin<sup>1</sup></span><span>Heng Zhou<sup>3</sup></span>
       </div>
       <div class="affiliations"><p><sup>1</sup> College of Artificial Intelligence, China University of Petroleum (Beijing), China</p><p><sup>2</sup> School of Computer Science and Technology, Xidian University, China</p><p><sup>3</sup> School of Artificial Intelligence and Computer Science, Jiangnan University, China</p></div>
       <p class="author-notes">* Equal contribution &nbsp; · &nbsp; † Corresponding authors</p>
@@ -38,17 +62,18 @@
       </div>
     </section>
     <section id="abstract" class="abstract-section container section">
-      <h2>Abstract</h2>
+      <div class="abstract-heading"><p class="eyebrow">THE IDEA</p><h2>One framework.<br>Structure meets detail.</h2><span class="section-label">Abstract</span></div>
       <p>Recent text-to-motion generation methods have explored next-scale autoregression for modeling multi-scale motion dependencies and masked autoregression for refining fine-grained motion details, but these two paradigms are usually treated separately. In this work, we present a unified generative perspective and formulate both paradigms as masked autoregressive generation at the current scale conditioned on completed coarser-scale tokens. Based on this formulation, we propose MoMaScale, which jointly models cross-scale hierarchical dependencies and intra-scale iterative refinement through full-scale tokens from completed coarser scales and masked tokens at the current scale. A dual-role scale-wise attention mask is further introduced to regulate information flow across token roles and scales, enabling direct token-level cross-scale modeling without additional scale alignment. Experiments on standard text-to-motion benchmarks demonstrate the effectiveness of MoMaScale, which achieves the best Top-1 R-Precision (0.551) and FID (0.044) among compared methods on HumanML3D.</p>
     </section>
     <section id="gallery" class="section gallery-section">
-      <div class="container"><div class="section-top"><div><h2>Gallery</h2></div><div class="tabs" role="group" aria-label="Gallery dataset"><button type="button" data-gallery="0" aria-pressed="true">HumanML3D</button><button type="button" data-gallery="1" aria-pressed="false">SnapMoGen</button></div></div>
+      <div class="container"><div class="section-top"><div><p class="eyebrow">MOTION GALLERY</p><h2>Language becomes motion.</h2><p class="section-intro">From a few words to a world of movement.</p></div><div class="tabs" role="group" aria-label="Gallery dataset"><button type="button" data-gallery="0" aria-pressed="true">HumanML3D</button><button type="button" data-gallery="1" aria-pressed="false">SnapMoGen</button></div></div>
       <h3 id="gallery-dataset" class="dataset-heading">Dataset: HumanML3D</h3>
       <p id="gallery-description" class="dataset-description"></p>
       <div class="gallery-meta"><span id="gallery-count"></span><label class="play-toggle"><input id="autoplay" type="checkbox"> Autoplay visible motions</label></div><div id="gallery-grid" class="gallery-grid"></div><noscript><p>Please enable JavaScript to explore the motion gallery and comparisons.</p></noscript></div>
     </section>
     <section id="method" class="section container">
-      <h2>Method</h2>
+      <div class="method-heading"><p class="eyebrow">INSIDE MOMASCALE / METHOD</p><h2>Think in scales.<br>Refine in detail.</h2><p class="section-intro">Two generative paradigms. One conditional decomposition.</p></div>
+      <div class="scale-diagram" aria-label="Conceptual overview: completed coarser scales condition iterative masked recovery at the current scale"><div><span>COARSER SCALES</span><div class="tokens coarse" aria-hidden="true"><i></i><i></i><i></i></div><p>Establish the structure</p></div><span class="scale-connector" aria-hidden="true"></span><div><span>CURRENT SCALE</span><div class="tokens masked" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Recover masked tokens</p></div><span class="scale-connector" aria-hidden="true"></span><div><span>FINER SCALES</span><div class="tokens fine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Resolve motion detail</p></div></div>
       <div class="unified-formulation">
         <h3>Unified Generation Formulation</h3>
         <p>Suppose a motion sequence is represented by tokens at <i>S</i> scales, from the coarsest to the finest. At each scale <i>s</i>, tokens are partitioned into <i>K</i><sub>s</sub> groups to be recovered iteratively. Conditioned on the text description <i>c</i>, MoMaScale unifies coarse-to-fine generation across scales and iterative masked recovery within each scale:</p>
@@ -75,17 +100,19 @@
         <figcaption><strong>Inference and dual-role scale-wise attention mask.</strong> Each scale is iteratively recovered conditioned on completed coarser scales. Completed prefixes are cached and reused for finer-scale generation. Click the figure to view it at full resolution.</figcaption>
       </figure>
     </section>
-    <section id="results" class="section results-section"><div class="container"><div class="section-top"><div><h2>Quantitative Results</h2><p class="section-intro">Text–motion alignment and generation quality on two benchmarks.</p></div><div class="tabs" role="group" aria-label="Results dataset"><button type="button" data-results="0" aria-pressed="true">HumanML3D</button><button type="button" data-results="1" aria-pressed="false">SnapMoGen</button></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="Quantitative results table, scroll horizontally on small screens"><table><caption id="results-caption"></caption><thead id="results-head"></thead><tbody id="results-body"></tbody></table></div><p class="table-note">Results from the manuscript, averaged over 20 runs; ± denotes a 95% confidence interval. ↑ Higher is better. ↓ Lower is better. † Reproduced results. Selected baselines are shown.</p></div></section>
-    <section id="comparison" class="section container"><div class="section-top"><div><h2>Comparison with Other Methods</h2></div><div class="tabs" role="group" aria-label="Comparison dataset"><button type="button" data-comparison="0" aria-pressed="true">HumanML3D</button><button type="button" data-comparison="1" aria-pressed="false">SnapMoGen</button></div></div><h3 id="comparison-dataset" class="dataset-heading">Dataset: HumanML3D</h3><div id="comparison-examples" class="comparison-examples"></div></section>
-    <section id="citation" class="section citation-section"><div class="container citation-layout"><div><h2>BibTeX</h2><p>If you find MoMaScale useful in your research,<br>please consider citing our work.</p></div><div class="citation-code"><div class="code-heading"><span>BibTeX</span><button type="button" id="copy-citation">Copy citation</button></div><pre><code id="bibtex">@misc{momascale,
+    <section id="results" class="section results-section"><div class="container"><div class="section-top"><div><p class="eyebrow">MEASURED PERFORMANCE / RESULTS</p><h2>Precision in motion.</h2><p class="section-intro">Text–motion alignment and generation quality on two benchmarks.</p></div><div class="tabs" role="group" aria-label="Results dataset"><button type="button" data-results="0" aria-pressed="true">HumanML3D</button><button type="button" data-results="1" aria-pressed="false">SnapMoGen</button></div></div><div class="metric-strip" aria-label="MoMaScale results on HumanML3D"><div><span class="metric-number">0.551</span><div><strong>Top-1 R-Precision</strong><span>HumanML3D · Higher is better</span></div></div><div><span class="metric-number">0.044</span><div><strong>FID</strong><span>HumanML3D · Lower is better</span></div></div><p>Strong text alignment.<br>High-quality motion.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Quantitative results table, scroll horizontally on small screens"><table><caption id="results-caption"></caption><thead id="results-head"></thead><tbody id="results-body"></tbody></table></div><p class="table-note">Results from the manuscript, averaged over 20 runs; ± denotes a 95% confidence interval. ↑ Higher is better. ↓ Lower is better. † Reproduced results. Selected baselines are shown.</p></div></section>
+    <section id="comparison" class="section container"><div class="section-top"><div><p class="eyebrow">SIDE BY SIDE / COMPARISONS</p><h2>The difference is in the detail.</h2><p class="section-intro">The same prompt. Three perspectives on motion.</p></div><div class="tabs" role="group" aria-label="Comparison dataset"><button type="button" data-comparison="0" aria-pressed="true">HumanML3D</button><button type="button" data-comparison="1" aria-pressed="false">SnapMoGen</button></div></div><h3 id="comparison-dataset" class="dataset-heading">Dataset: HumanML3D</h3><div id="comparison-examples" class="comparison-examples"></div></section>
+    <section id="citation" class="section citation-section"><div class="container citation-layout"><div><p class="eyebrow">BUILD ON THIS WORK</p><h2>Keep the<br>research moving.</h2><p class="citation-venue">AAAI 2027</p><p>If you find MoMaScale useful in your research,<br>please consider citing our work.</p></div><div class="citation-code"><div class="code-heading"><span>BibTeX</span><button type="button" id="copy-citation">Copy citation</button></div><pre><code id="bibtex">@inproceedings{momascale2027,
   title = {Unifying Next-Scale and Masked Autoregression
            for Text-to-Motion Generation},
   author = {Zhu, Liping and Ge, Yichen and Li, Chengyang
             and Gao, Jian and Li, Hao and Liu, Xu
             and Liang, Boqiang and Lin, Xiaojie
-            and Zhou, Heng}
+            and Zhou, Heng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027}
 }</code></pre><p id="copy-status" class="copy-status" role="status"></p></div></div></section>
   </main>
-  <footer class="container"><p>Unifying structure and detail in human motion.</p><a href="#main">Back to top ↑</a></footer>
+  <footer class="container"><a class="wordmark" href="#main">MoMaScale<span>.</span></a><p>Unifying structure and detail in human motion.</p><a href="#main">Back to top</a></footer>
 </body>
 </html>

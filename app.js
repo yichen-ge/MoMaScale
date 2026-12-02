@@ -84,6 +84,14 @@ const results = [
 ];
 function renderResults(index) {
   const data = results[index];
+  const own = data.rows[data.rows.length - 1];
+  document.querySelectorAll('.metric-number').forEach((element, i) => {
+    element.textContent = own[i ? 4 : 1].split('±')[0];
+  });
+  document.querySelectorAll('.metric-strip div div span').forEach((element, i) => {
+    element.textContent = `${data.name} · ${i ? 'Lower' : 'Higher'} is better`;
+  });
+  document.querySelector('.metric-strip').setAttribute('aria-label', `MoMaScale results on ${data.name}`);
   $('#results-caption').textContent = `${data.name} test set · Selected methods`;
   const header = document.createElement('tr');
   ['Method', 'R-Precision Top-1 ↑', 'Top-2 ↑', 'Top-3 ↑', 'FID ↓', data.extra].forEach(label => {
@@ -208,3 +216,22 @@ $('#copy-citation').addEventListener('click', async () => {
   }
 });
 renderGallery(); renderResults(0); selectComparisonDataset(0);
+
+// Respect motion preferences while keeping the complete page available without animation.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.remove('pending'); revealObserver.unobserve(entry.target); }
+  }), { threshold: 0.06 });
+  document.querySelectorAll('.abstract-heading, .section-top, .method-heading, .scale-diagram, .framework, .inference-figure, .metric-strip, .citation-layout').forEach(element => {
+    element.classList.add('reveal', 'pending'); revealObserver.observe(element);
+  });
+}
+const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  document.querySelectorAll('.site-header nav a').forEach(link => {
+    if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}), { rootMargin: '-10% 0px -65% 0px', threshold: 0 });
+document.querySelectorAll('#abstract, #gallery, #method, #results, #comparison').forEach(section => sectionObserver.observe(section));
