@@ -106,6 +106,7 @@ button:disabled{opacity:.65}
 .resource-link small{display:block;font-size:11px;color:#9aabc0;font-weight:400;margin-top:3px}
 .resource-icon svg{width:23px;height:23px}
 .resource-link[aria-disabled=true]{cursor:default}
+.resource-link:not([aria-disabled=true]):hover{background:#243246;border-color:var(--titanium);transform:translateY(-1px)}
 .abstract-section{width:100%;display:grid;grid-template-columns:.85fr 1.4fr;gap:70px;background:#e9edf2;color:var(--ink);padding-inline:max(48px,calc((100% - 1144px)/2));border-top:1px solid #dce2e9;color-scheme:light}
 .abstract-heading h2{font-size:clamp(30px,3.2vw,43px);letter-spacing:-1.7px;line-height:1.13;margin-bottom:28px}
 .section-label{color:#6d7d91;font-size:13px;letter-spacing:0}
